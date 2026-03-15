@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PosadasTecnologica – Venta de insumos electrónicos premium para empresas y particulares. Celulares, impresoras, tablets, laptops y más. Envíos a toda Argentina en 24-48hs.">
+    <meta name="keywords" content="electrónica, celulares, impresoras, tablets, laptops, accesorios, Posadas, Argentina, envíos">
+    <meta name="author" content="PosadasTecnologica">
+    <title>PosadasTecnologica | Insumos Electrónicos Premium</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ===================== PARTICLES ===================== -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">
+                <img src="images/logo.png" alt="PosadasTecnologica Logo" class="logo-img">
+                <span class="logo-text">Posadas<span class="logo-accent">Tecnologica</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#servicios" class="nav-link">Productos</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li><a href="#showcase" class="nav-link">Nosotros</a></li>
+                <li><a href="#testimonios" class="nav-link">Testimonios</a></li>
+                <li><a href="#envios" class="nav-link">Envíos</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <a href="catalogo.html" class="btn-primary btn-nav">Ver Catálogo</a>
+            <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#servicios" class="nav-link">Productos</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li><a href="#showcase" class="nav-link">Nosotros</a></li>
+                <li><a href="#testimonios" class="nav-link">Testimonios</a></li>
+                <li><a href="#envios" class="nav-link">Envíos</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge animate-fade-up" style="animation-delay:0s">
+                    <span class="badge-dot"></span>
+                    ⚡ Envíos a toda Argentina en 24–48hs
+                </div>
+                <h1 class="hero-title animate-fade-up" style="animation-delay:0.15s">
+                    Tecnología premium<br>
+                    <span class="gradient-text">al alcance de todos</span>
+                </h1>
+                <p class="hero-subtitle animate-fade-up" style="animation-delay:0.3s">
+                    En <strong>PosadasTecnologica</strong> encontrás celulares, impresoras, tablets, laptops y accesorios electrónicos para empresas y particulares. Con garantía, devolución sin preguntas y despacho ultra-rápido.
+                </p>
+                <div class="hero-ctas animate-scale-in" style="animation-delay:0.5s">
+                    <a href="#servicios" class="btn-primary btn-glow">Ver Productos</a>
+                    <a href="#contacto" class="btn-outline">Contactar ahora</a>
+                </div>
+                <div class="hero-stats animate-fade-up" style="animation-delay:0.7s">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Clientes</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="48">0</span><span class="stat-suffix">hs</span>
+                        <span class="stat-label">Despacho</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="100">0</span><span class="stat-suffix">%</span>
+                        <span class="stat-label">Garantía</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual animate-fade-rotate">
+                <div class="hero-glow-orb"></div>
+                <img src="images/hero_visual.png" alt="Tecnología PosadasTecnologica" class="hero-img float-anim">
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF ===================== -->
+    <section class="social-proof">
+        <div class="container">
+            <p class="proof-label">Despachos vía</p>
+            <div class="proof-logos">
+                <div class="proof-logo-item">📦 Correo Argentino</div>
+                <div class="proof-logo-sep">·</div>
+                <div class="proof-logo-item">🛡️ Compra Protegida</div>
+                <div class="proof-logo-sep">·</div>
+                <div class="proof-logo-item">✅ Garantía Oficial</div>
+                <div class="proof-logo-sep">·</div>
+                <div class="proof-logo-item">↩️ Devolución Gratis</div>
+                <div class="proof-logo-sep">·</div>
+                <div class="proof-logo-item">🇦🇷 Todo el País</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PRODUCTOS / SERVICIOS ===================== -->
+    <section class="section servicios-section" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">CATÁLOGO</span>
+                <h2 class="section-title">Todo lo que <span class="gradient-text">necesitás</span></h2>
+                <p class="section-sub">Explorá nuestra amplia gama de insumos electrónicos. Hover para ver más detalles.</p>
+            </div>
+            <div class="services-grid" id="servicesGrid">
+
+                <!-- Service 1: Smartphones -->
+                <div class="service-card-flip reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <img src="images/service_1.png" alt="Smartphones" class="service-image">
+                            <div class="service-overlay">
+                                <span class="service-icon-front">📱</span>
+                                <h3 class="service-title-front">Smartphones</h3>
+                            </div>
+                        </div>
+                        <div class="service-card-back glass-card">
+                            <span class="service-icon-back">📱</span>
+                            <h3 class="service-title-back">Smartphones</h3>
+                            <p class="service-description">Las últimas líneas de Android e iOS para uso personal o empresarial. Gama media y alta a precios competitivos.</p>
+                            <div class="service-features">
+                                <span class="feature-tag">Android</span>
+                                <span class="feature-tag">iOS</span>
+                                <span class="feature-tag">Garantía Oficial</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Impresoras -->
+                <div class="service-card-flip reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <img src="images/service_2.png" alt="Impresoras" class="service-image">
+                            <div class="service-overlay">
+                                <span class="service-icon-front">🖨️</span>
+                                <h3 class="service-title-front">Impresoras</h3>
+                            </div>
+                        </div>
+                        <div class="service-card-back glass-card">
+                            <span class="service-icon-back">🖨️</span>
+                            <h3 class="service-title-back">Impresoras</h3>
+                            <p class="service-description">Impresoras láser e inkjet para oficina y uso doméstico. También insumos: toners, cartuchos y papel.</p>
+                            <div class="service-features">
+                                <span class="feature-tag">Láser</span>
+                                <span class="feature-tag">Inkjet</span>
+                                <span class="feature-tag">Insumos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Tablets -->
+                <div class="service-card-flip reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <img src="images/service_3.png" alt="Tablets" class="service-image">
+                            <div class="service-overlay">
+                                <span class="service-icon-front">📟</span>
+                                <h3 class="service-title-front">Tablets</h3>
+                            </div>
+                        </div>
+                        <div class="service-card-back glass-card">
+                            <span class="service-icon-back">📟</span>
+                            <h3 class="service-title-back">Tablets</h3>
+                            <p class="service-description">Tablets para trabajo, estudio y entretenimiento. iPad, Samsung y más marcas con las mejores especificaciones.</p>
+                            <div class="service-features">
+                                <span class="feature-tag">iPad</span>
+                                <span class="feature-tag">Samsung</span>
+                                <span class="feature-tag">Educación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4: Laptops -->
+                <div class="service-card-flip reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <img src="images/service_4.png" alt="Laptops" class="service-image">
+                            <div class="service-overlay">
+                                <span class="service-icon-front">💻</span>
+                                <h3 class="service-title-front">Laptops & PCs</h3>
+                            </div>
+                        </div>
+                        <div class="service-card-back glass-card">
+                            <span class="service-icon-back">💻</span>
+                            <h3 class="service-title-back">Laptops & PCs</h3>
+                            <p class="service-description">Ultrabooks, notebooks y desktops para profesionales y empresas. Alta performance, diseño premium.</p>
+                            <div class="service-features">
+                                <span class="feature-tag">Ultrabooks</span>
+                                <span class="feature-tag">Gaming</span>
+                                <span class="feature-tag">Empresarial</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5: Accesorios — Premium CSS card -->
+                <div class="service-card-flip reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front service-card-front--premium" data-color="#00B4D8">
+                            <div class="premium-card-bg premium-card-bg--accesorios"></div>
+                            <div class="premium-card-particles">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="premium-card-icon-wrapper">
+                                <div class="premium-card-glow-ring"></div>
+                                <span class="premium-card-emoji">🎧</span>
+                            </div>
+                            <div class="premium-card-bottom">
+                                <h3 class="premium-card-title">Accesorios</h3>
+                                <span class="premium-card-hint">Hover para ver más →</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back glass-card">
+                            <span class="service-icon-back">🎧</span>
+                            <h3 class="service-title-back">Accesorios</h3>
+                            <p class="service-description">Auriculares, smartwatches, cargadores, mouse, teclados y periféricos de las mejores marcas del mercado.</p>
+                            <div class="service-features">
+                                <span class="feature-tag">Audio</span>
+                                <span class="feature-tag">Periféricos</span>
+                                <span class="feature-tag">Smart</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6: Envíos Express — Premium CSS card -->
+                <div class="service-card-flip reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front service-card-front--premium">
+                            <div class="premium-card-bg premium-card-bg--envios"></div>
+                            <div class="premium-card-particles">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="premium-card-icon-wrapper">
+                                <div class="premium-card-glow-ring"></div>
+                                <span class="premium-card-emoji">🚚</span>
+                            </div>
+                            <div class="premium-card-bottom">
+                                <h3 class="premium-card-title">Envíos Express</h3>
+                                <span class="premium-card-hint">Hover para ver más →</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back glass-card">
+                            <span class="service-icon-back">🚚</span>
+                            <h3 class="service-title-back">Envíos Express</h3>
+                            <p class="service-description">Despachamos vía Correo Argentino en 24–48hs. Seguimiento en tiempo real y devolución gratuita si hay problemas.</p>
+                            <div class="service-features">
+                                <span class="feature-tag">24-48hs</span>
+                                <span class="feature-tag">Todo Argentina</span>
+                                <span class="feature-tag">Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CTA hacia catálogo completo -->
+            <div class="services-cta">
+                <a href="catalogo.html" class="btn-primary btn-glow">
+                    <span>🛒 Ver catálogo completo con precios</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SHOWCASE / NOSOTROS ===================== -->
+    <section class="section showcase-section" id="showcase">
+        <div class="container">
+            <div class="showcase-inner">
+                <div class="showcase-visual reveal">
+                    <div class="showcase-img-wrapper">
+                        <div class="showcase-glow-orb"></div>
+                        <img src="images/logo.png" alt="PosadasTecnologica" class="showcase-logo-img float-anim">
+                    </div>
+                    <div class="showcase-metrics">
+                        <div class="metric-card glass-card">
+                            <span class="metric-value counter" data-target="500">0</span><span class="metric-suffix">+</span>
+                            <span class="metric-label">Clientes activos</span>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <span class="metric-value counter" data-target="5">0</span><span class="metric-suffix">★</span>
+                            <span class="metric-label">Calificación</span>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <span class="metric-value counter" data-target="1000">0</span><span class="metric-suffix">+</span>
+                            <span class="metric-label">Pedidos enviados</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-content reveal">
+                    <span class="section-label">QUIÉNES SOMOS</span>
+                    <h2 class="section-title">Tu aliado tecnológico<br><span class="gradient-text">en Argentina</span></h2>
+                    <p class="showcase-text">En <strong>PosadasTecnologica</strong> nos especializamos en la comercialización de insumos electrónicos de calidad para empresas y personas de todo el país. Creemos que la tecnología debe ser accesible, confiable y respaldada por un servicio de excelencia.</p>
+                    <p class="showcase-text">Nuestro compromiso es ofrecerte productos genuinos, asesoramiento personalizado y una experiencia de compra sin fricciones — desde el clic hasta tu puerta.</p>
+                    <div class="showcase-pillars">
+                        <div class="pillar">
+                            <span class="pillar-icon">🛡️</span>
+                            <div>
+                                <h4 class="pillar-title">Garantía total</h4>
+                                <p class="pillar-desc">Si el paquete llega dañado o el producto no funciona, te reintegramos el dinero de inmediato.</p>
+                            </div>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-icon">⚡</span>
+                            <div>
+                                <h4 class="pillar-title">Despacho ultra-rápido</h4>
+                                <p class="pillar-desc">Procesamos y despachamos tu pedido en 24 a 48 horas hábiles vía Correo Argentino.</p>
+                            </div>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-icon">🤝</span>
+                            <div>
+                                <h4 class="pillar-title">Confianza mutua</h4>
+                                <p class="pillar-desc">Construimos relaciones a largo plazo con nuestros clientes. Tu satisfacción es nuestra prioridad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== ENVÍOS / GARANTÍA ===================== -->
+    <section class="section envios-section" id="envios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">LOGÍSTICA</span>
+                <h2 class="section-title">Enviamos a <span class="gradient-text">todo el país</span></h2>
+                <p class="section-sub">Tu pedido en la puerta de tu casa o empresa, rápido, seguro y con seguimiento en tiempo real.</p>
+            </div>
+            <div class="envios-grid">
+                <div class="envio-card glass-card reveal">
+                    <div class="envio-icon">📦</div>
+                    <h3 class="envio-title">Correo Argentino</h3>
+                    <p class="envio-desc">Trabajamos con el servicio oficial de correo del país para garantizar una red de cobertura total en todas las provincias.</p>
+                </div>
+                <div class="envio-card glass-card reveal">
+                    <div class="envio-icon">⚡</div>
+                    <h3 class="envio-title">24 a 48 horas</h3>
+                    <p class="envio-desc">Despachamos tu pedido al día siguiente o como máximo en 48 horas hábiles tras la confirmación de pago.</p>
+                </div>
+                <div class="envio-card glass-card reveal">
+                    <div class="envio-icon">📍</div>
+                    <h3 class="envio-title">Tracking en vivo</h3>
+                    <p class="envio-desc">Recibís un número de seguimiento para rastrear tu paquete en tiempo real hasta que llegue a destino.</p>
+                </div>
+                <div class="envio-card glass-card reveal">
+                    <div class="envio-icon">↩️</div>
+                    <h3 class="envio-title">Devolución gratis</h3>
+                    <p class="envio-desc">Si el producto llega dañado o defectuoso, gestionamos el reintegro de tu dinero de manera automática, sin burocracia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIOS ===================== -->
+    <section class="section testimonios-section" id="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">TESTIMONIOS</span>
+                <h2 class="section-title">Lo que dicen<br><span class="gradient-text">nuestros clientes</span></h2>
+            </div>
+            <div class="testimonios-grid">
+                <div class="testimonio-card glass-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonio-quote">"Compré una laptop para mi empresa y llegó en perfectas condiciones en menos de 48hs. El servicio fue impecable. Ya pedí dos veces más."</p>
+                    <div class="testimonio-author">
+                        <div class="author-avatar">MR</div>
+                        <div>
+                            <p class="author-name">Marcos Rodríguez</p>
+                            <p class="author-role">Gerente, AR Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card glass-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonio-quote">"Me llegó un teléfono diferente al que había pedido. Lo reporté y al instante me procesaron la devolución. Excelente posventa, no hay otro así."</p>
+                    <div class="testimonio-author">
+                        <div class="author-avatar">SL</div>
+                        <div>
+                            <p class="author-name">Sofía López</p>
+                            <p class="author-role">Compradora particular, Corrientes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card glass-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonio-quote">"Proveemos de tablets a toda nuestra área educativa. PosadasTecnologica nos ofrece precios corporativos y siempre cumple con los tiempos. Muy recomendable."</p>
+                    <div class="testimonio-author">
+                        <div class="author-avatar">JP</div>
+                        <div>
+                            <p class="author-name">Javier Peralta</p>
+                            <p class="author-role">Director, Colegio San Martín</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="section cta-section">
+        <div class="cta-glow"></div>
+        <div class="container cta-inner">
+            <span class="section-label">¿LISTO PARA EMPEZAR?</span>
+            <h2 class="cta-title">¿Necesitás equipar tu empresa<br>o renovar tu tecnología?</h2>
+            <p class="cta-sub">Escribinos ahora y encontramos el producto ideal para vos, con el mejor precio y envío garantizado.</p>
+            <div class="cta-actions">
+                <a href="#contacto" class="btn-primary btn-glow btn-large">Consultar ahora</a>
+                <a href="https://wa.me/5493764000000" target="_blank" class="btn-outline btn-large">💬 WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section contacto-section" id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">CONTACTO</span>
+                <h2 class="section-title">Hablemos<span class="gradient-text"> hoy</span></h2>
+            </div>
+            <div class="contacto-inner">
+                <div class="contacto-info reveal">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <p class="contact-label">Ubicación</p>
+                            <p class="contact-value">Posadas, Misiones, Argentina</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <div>
+                            <p class="contact-label">WhatsApp</p>
+                            <p class="contact-value">+54 9 376 4XX-XXXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <p class="contact-label">Email</p>
+                            <p class="contact-value">ventas@posadastecnologica.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕐</span>
+                        <div>
+                            <p class="contact-label">Horario de atención</p>
+                            <p class="contact-value">Lun–Vie 9:00 a 18:00 | Sáb 9:00 a 13:00</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contacto-form glass-card reveal" id="contactoForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Juan García" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="juan@empresa.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="producto">Producto de interés</label>
+                        <select id="producto" name="producto">
+                            <option value="">Seleccioná una categoría</option>
+                            <option value="smartphones">Smartphones</option>
+                            <option value="impresoras">Impresoras</option>
+                            <option value="tablets">Tablets</option>
+                            <option value="laptops">Laptops & PCs</option>
+                            <option value="accesorios">Accesorios</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Contanos qué necesitás..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-glow btn-full">
+                        <span class="btn-text">Enviar Consulta</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                    <p class="form-note">Te respondemos en menos de 24hs hábiles.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo">
+                    <img src="images/logo.png" alt="PosadasTecnologica Logo" class="logo-img logo-img--small">
+                    <span class="logo-text">Posadas<span class="logo-accent">Tecnologica</span></span>
+                </a>
+                <p class="footer-tagline">Insumos electrónicos premium para empresas y particulares en toda Argentina.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👍</a>
+                    <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Productos</h4>
+                    <ul>
+                        <li><a href="catalogo.html">Ver catálogo completo</a></li>
+                        <li><a href="catalogo.html?cat=smartphones">Smartphones</a></li>
+                        <li><a href="catalogo.html?cat=impresoras">Impresoras</a></li>
+                        <li><a href="catalogo.html?cat=tablets">Tablets</a></li>
+                        <li><a href="catalogo.html?cat=laptops">Laptops & PCs</a></li>
+                        <li><a href="catalogo.html?cat=accesorios">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Empresa</h4>
+                    <ul>
+                        <li><a href="#showcase">Quiénes somos</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#envios">Política de envíos</a></li>
+                        <li><a href="#envios">Garantía y devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Contacto</h4>
+                    <ul>
+                        <li><a href="#contacto">Formulario de contacto</a></li>
+                        <li><a href="https://wa.me/5493764000000">WhatsApp</a></li>
+                        <li><a href="mailto:ventas@posadastecnologica.com">ventas@posadastecnologica.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="footer-copy">© 2026 PosadasTecnologica. Todos los derechos reservados. · Posadas, Misiones, Argentina</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-text">¡Consulta enviada! Te contactamos pronto.</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

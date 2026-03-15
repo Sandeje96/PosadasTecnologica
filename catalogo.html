@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo completo de PosadasTecnologica — Celulares, impresoras, tablets, laptops y accesorios con precios actualizados. Envíos a toda Argentina.">
+    <title>Catálogo de Productos | PosadasTecnologica</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ── CATÁLOGO PAGE SPECIFIC STYLES ── */
+
+        /* Page header */
+        .catalog-hero {
+            padding: 140px 0 64px;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catalog-hero-glow {
+            position: absolute;
+            top: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 700px; height: 400px;
+            background: radial-gradient(ellipse, rgba(var(--primary-rgb), 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .catalog-hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .catalog-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 12px;
+        }
+
+        .catalog-hero p {
+            color: var(--text-tertiary);
+            font-size: 1.05rem;
+            max-width: 480px;
+        }
+
+        .catalog-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-quaternary);
+            margin-bottom: 20px;
+        }
+
+        .catalog-breadcrumb a { color: var(--primary-500); transition: color 0.2s; }
+        .catalog-breadcrumb a:hover { color: var(--primary-300); }
+        .catalog-breadcrumb span { opacity: 0.5; }
+
+        /* Filter bar */
+        .filter-section {
+            background: var(--bg-primary);
+            padding: 32px 0;
+            border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
+            position: sticky;
+            top: 72px;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .filter-inner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .filter-cats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 100px;
+            border: 1px solid rgba(var(--primary-rgb), 0.2);
+            background: transparent;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.01em;
+        }
+
+        .filter-btn:hover {
+            background: rgba(var(--primary-rgb), 0.08);
+            color: var(--text-primary);
+            border-color: rgba(var(--primary-rgb), 0.35);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-500);
+            color: #fff;
+            border-color: var(--primary-500);
+            box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.4);
+        }
+
+        .filter-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-search {
+            position: relative;
+        }
+
+        .filter-search input {
+            background: rgba(var(--primary-rgb), 0.06);
+            border: 1px solid rgba(var(--primary-rgb), 0.18);
+            border-radius: 10px;
+            padding: 10px 16px 10px 40px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-family: var(--font-body);
+            outline: none;
+            width: 220px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-search input::placeholder { color: var(--text-quaternary); }
+
+        .filter-search input:focus {
+            border-color: var(--primary-500);
+            background: rgba(var(--primary-rgb), 0.1);
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15);
+        }
+
+        .filter-search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-quaternary);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .results-count {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-quaternary);
+            white-space: nowrap;
+        }
+
+        .results-count strong { color: var(--primary-400); }
+
+        /* Products grid */
+        .catalog-section {
+            padding: 56px 0 100px;
+            background: var(--bg-primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* Product card */
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(var(--primary-rgb), 0.1);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: rgba(var(--primary-rgb), 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(var(--primary-rgb), 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .badge-new    { background: rgba(0,180,216,0.2); color: var(--primary-400); border: 1px solid rgba(0,180,216,0.3); }
+        .badge-sale   { background: rgba(249,115,22,0.2); color: #f97316; border: 1px solid rgba(249,115,22,0.3); }
+        .badge-hot    { background: rgba(236,72,153,0.2); color: #ec4899; border: 1px solid rgba(236,72,153,0.3); }
+        .badge-stock  { background: rgba(34,197,94,0.2); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+
+        .product-image-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.06);
+        }
+
+        /* Emoji placeholder when no image */
+        .product-emoji-placeholder {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.5));
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-emoji-placeholder {
+            transform: scale(1.1);
+        }
+
+        .product-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,13,26,0.5) 0%, transparent 60%);
+        }
+
+        .product-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-cat-tag {
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary-500);
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 0.8rem;
+            color: var(--text-quaternary);
+            line-height: 1.6;
+            flex: 1;
+            margin-bottom: 16px;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid rgba(var(--primary-rgb), 0.1);
+        }
+
+        .product-price-block {}
+
+        .product-price-old {
+            font-size: 0.72rem;
+            color: var(--text-quaternary);
+            text-decoration: line-through;
+            display: block;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .product-price {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-400);
+            line-height: 1;
+        }
+
+        .product-price-note {
+            font-size: 0.68rem;
+            color: var(--text-quaternary);
+            margin-top: 2px;
+            display: block;
+        }
+
+        .product-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px; height: 40px;
+            background: rgba(var(--primary-rgb), 0.12);
+            border: 1px solid rgba(var(--primary-rgb), 0.25);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .product-cta:hover {
+            background: var(--primary-500);
+            border-color: var(--primary-500);
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.4);
+        }
+
+        /* No results state */
+        .no-results {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 0;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .no-results.show { display: flex; }
+        .no-results-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+        .no-results h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+        .no-results p { color: var(--text-quaternary); font-size: 0.9rem; }
+
+        /* Category headings */
+        .cat-section-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            letter-spacing: -0.01em;
+            padding: 0 0 16px;
+            grid-column: 1 / -1;
+            border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cat-section-title span { font-size: 1.3rem; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1199px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 767px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .filter-inner { flex-direction: column; align-items: flex-start; }
+            .filter-search input { width: 100%; }
+            .filter-right { width: 100%; }
+            .filter-section { position: relative; top: 0; }
+        }
+
+        @media (max-width: 479px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .filter-cats { gap: 6px; }
+            .filter-btn { font-size: 0.75rem; padding: 7px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PARTICLES -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.png" alt="PosadasTecnologica Logo" class="logo-img">
+                <span class="logo-text">Posadas<span class="logo-accent">Tecnologica</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#servicios" class="nav-link">Categorías</a></li>
+                <li><a href="catalogo.html" class="nav-link" style="color:var(--primary-400)">Catálogo</a></li>
+                <li><a href="index.html#showcase" class="nav-link">Nosotros</a></li>
+                <li><a href="index.html#testimonios" class="nav-link">Testimonios</a></li>
+                <li><a href="index.html#envios" class="nav-link">Envíos</a></li>
+                <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <a href="index.html#contacto" class="btn-primary btn-nav">Consultar</a>
+            <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="index.html#servicios" class="nav-link">Categorías</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li><a href="index.html#showcase" class="nav-link">Nosotros</a></li>
+                <li><a href="index.html#envios" class="nav-link">Envíos</a></li>
+                <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CATALOG HERO -->
+    <section class="catalog-hero">
+        <div class="catalog-hero-glow"></div>
+        <div class="container catalog-hero-inner">
+            <div class="catalog-breadcrumb">
+                <a href="index.html">Inicio</a>
+                <span>›</span>
+                <span>Catálogo</span>
+            </div>
+            <h1>Catálogo de <span class="gradient-text">Productos</span></h1>
+            <p>Todos nuestros insumos electrónicos con precios actualizados. Envíos a toda Argentina en 24–48hs.</p>
+        </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="filter-section">
+        <div class="container filter-inner">
+            <div class="filter-cats" id="filterCats">
+                <button class="filter-btn active" data-cat="todos">🔍 Todos</button>
+                <button class="filter-btn" data-cat="smartphones">📱 Smartphones</button>
+                <button class="filter-btn" data-cat="impresoras">🖨️ Impresoras</button>
+                <button class="filter-btn" data-cat="tablets">📟 Tablets</button>
+                <button class="filter-btn" data-cat="laptops">💻 Laptops & PCs</button>
+                <button class="filter-btn" data-cat="accesorios">🎧 Accesorios</button>
+            </div>
+            <div class="filter-right">
+                <div class="filter-search">
+                    <span class="filter-search-icon">🔎</span>
+                    <input type="text" id="searchInput" placeholder="Buscar producto...">
+                </div>
+                <span class="results-count" id="resultsCount"><strong id="countNum">24</strong> productos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="catalog-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+
+                <!-- SMARTPHONES -->
+                <div class="cat-section-title" data-cat-label="smartphones">
+                    <span>📱</span> Smartphones
+                </div>
+
+                <div class="product-card reveal" data-cat="smartphones" data-name="samsung galaxy a55 5g">
+                    <span class="product-badge badge-hot">🔥 Más vendido</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_1.png" alt="Samsung Galaxy A55">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Smartphones</span>
+                        <h3 class="product-name">Samsung Galaxy A55 5G</h3>
+                        <p class="product-desc">6.6" Super AMOLED, 8GB RAM, 256GB, cámara triple 50MP, batería 5000mAh.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price-old">$520.000</span>
+                                <span class="product-price">$479.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="smartphones" data-name="motorola edge 50 pro">
+                    <span class="product-badge badge-new">✨ Nuevo</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_1.png" alt="Motorola Edge 50 Pro">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Smartphones</span>
+                        <h3 class="product-name">Motorola Edge 50 Pro</h3>
+                        <p class="product-desc">6.7" pOLED 144Hz, Snapdragon 7s Gen 2, 12GB RAM, carga 125W.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$549.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="smartphones" data-name="xiaomi redmi note 13 pro">
+                    <span class="product-badge badge-sale">💰 Oferta</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_1.png" alt="Xiaomi Redmi Note 13 Pro">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Smartphones</span>
+                        <h3 class="product-name">Xiaomi Redmi Note 13 Pro</h3>
+                        <p class="product-desc">6.67" AMOLED 120Hz, 200MP, 8GB RAM, 256GB, NFC. Relación precio/calidad imbatible.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price-old">$420.000</span>
+                                <span class="product-price">$369.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="smartphones" data-name="iphone 15 128gb">
+                    <div class="product-image-wrapper">
+                        <img src="images/service_1.png" alt="iPhone 15">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Smartphones</span>
+                        <h3 class="product-name">iPhone 15 128GB</h3>
+                        <p class="product-desc">Chip A16, Dynamic Island, cámara 48MP, USB-C, iOS 17. Original con garantía Apple.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$1.199.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IMPRESORAS -->
+                <div class="cat-section-title" data-cat-label="impresoras">
+                    <span>🖨️</span> Impresoras
+                </div>
+
+                <div class="product-card reveal" data-cat="impresoras" data-name="epson ecotank l3250">
+                    <span class="product-badge badge-hot">🔥 Más vendido</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_2.png" alt="Epson EcoTank L3250">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Impresoras</span>
+                        <h3 class="product-name">Epson EcoTank L3250</h3>
+                        <p class="product-desc">Multifunción color WiFi, sistema de tanque, ideal para uso intensivo en oficina.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$189.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="impresoras" data-name="hp laserjet pro m15w">
+                    <div class="product-image-wrapper">
+                        <img src="images/service_2.png" alt="HP LaserJet Pro M15w">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Impresoras</span>
+                        <h3 class="product-name">HP LaserJet Pro M15w</h3>
+                        <p class="product-desc">Láser monocromo, 18ppm, WiFi, compacta. Perfecta para home office y PYMES.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$149.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="impresoras" data-name="canon pixma g3160">
+                    <span class="product-badge badge-new">✨ Nuevo</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_2.png" alt="Canon PIXMA G3160">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Impresoras</span>
+                        <h3 class="product-name">Canon PIXMA G3160</h3>
+                        <p class="product-desc">Multifunción inkjet color, sistema continuo, WiFi, 4.800 × 1.200 dpi.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$179.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="impresoras" data-name="brother dcp-t520w">
+                    <div class="product-image-wrapper">
+                        <img src="images/service_2.png" alt="Brother DCP-T520W">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Impresoras</span>
+                        <h3 class="product-name">Brother DCP-T520W</h3>
+                        <p class="product-desc">Multifunción inkjet color, sistema de tóner recargable, escáner plano, WiFi.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$162.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLETS -->
+                <div class="cat-section-title" data-cat-label="tablets">
+                    <span>📟</span> Tablets
+                </div>
+
+                <div class="product-card reveal" data-cat="tablets" data-name="samsung galaxy tab a9+">
+                    <span class="product-badge badge-hot">🔥 Más vendido</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_3.png" alt="Samsung Galaxy Tab A9+">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Tablets</span>
+                        <h3 class="product-name">Samsung Galaxy Tab A9+</h3>
+                        <p class="product-desc">11" LCD 90Hz, Snapdragon 695, 8GB RAM, 128GB, batería 7.040mAh, WiFi+4G.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$489.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="tablets" data-name="lenovo tab m10 plus g3">
+                    <span class="product-badge badge-sale">💰 Oferta</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_3.png" alt="Lenovo Tab M10 Plus G3">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Tablets</span>
+                        <h3 class="product-name">Lenovo Tab M10 Plus Gen3</h3>
+                        <p class="product-desc">10.6" 2K, Snapdragon 680, 4GB RAM, 128GB, ideal para estudio y entretenimiento.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price-old">$310.000</span>
+                                <span class="product-price">$269.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="tablets" data-name="ipad 10ma generacion">
+                    <div class="product-image-wrapper">
+                        <img src="images/service_3.png" alt="iPad 10ma Gen">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Tablets</span>
+                        <h3 class="product-name">iPad 10ª Generación 64GB</h3>
+                        <p class="product-desc">10.9" Liquid Retina, chip A14, cámara 12MP, USB-C, WiFi. Original con garantía Apple.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$899.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="tablets" data-name="xiaomi pad 6">
+                    <span class="product-badge badge-new">✨ Nuevo</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_3.png" alt="Xiaomi Pad 6">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Tablets</span>
+                        <h3 class="product-name">Xiaomi Pad 6</h3>
+                        <p class="product-desc">11" 144Hz, Snapdragon 870, 8GB RAM, 256GB, sonido Dolby Atmos cuádruple altavoz.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$579.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAPTOPS -->
+                <div class="cat-section-title" data-cat-label="laptops">
+                    <span>💻</span> Laptops & PCs
+                </div>
+
+                <div class="product-card reveal" data-cat="laptops" data-name="lenovo ideapad 3 ryzen 5">
+                    <span class="product-badge badge-hot">🔥 Más vendido</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_4.png" alt="Lenovo IdeaPad 3">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Laptops & PCs</span>
+                        <h3 class="product-name">Lenovo IdeaPad 3 — Ryzen 5</h3>
+                        <p class="product-desc">15.6" FHD, AMD Ryzen 5 7520U, 16GB RAM, 512GB SSD, Windows 11. Ideal para trabajo y estudio.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$849.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="laptops" data-name="hp 15s intel core i5">
+                    <div class="product-image-wrapper">
+                        <img src="images/service_4.png" alt="HP 15s Intel i5">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Laptops & PCs</span>
+                        <h3 class="product-name">HP 15s — Intel Core i5</h3>
+                        <p class="product-desc">15.6" FHD IPS, Core i5-1235U, 8GB RAM, 512GB SSD, FreeDOS. Ultradelgada y liviana.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$799.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="laptops" data-name="asus vivobook 16x ryzen 7">
+                    <span class="product-badge badge-new">✨ Nuevo</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_4.png" alt="ASUS VivoBook 16X">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Laptops & PCs</span>
+                        <h3 class="product-name">ASUS VivoBook 16X Ryzen 7</h3>
+                        <p class="product-desc">16" WUXGA, Ryzen 7 7730U, 16GB RAM, 1TB SSD, pantalla 120Hz. Premium para profesionales.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$1.099.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="laptops" data-name="pc gamer armada ryzen 5">
+                    <span class="product-badge badge-stock">✔ Stock</span>
+                    <div class="product-image-wrapper">
+                        <img src="images/service_4.png" alt="PC Gamer Armada">
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Laptops & PCs</span>
+                        <h3 class="product-name">PC Gamer Armada — Ryzen 5</h3>
+                        <p class="product-desc">Ryzen 5 5600G, 16GB DDR4, 1TB SSD, RX 6600 8GB, gabinete RGB. Lista para usar.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$1.349.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACCESORIOS -->
+                <div class="cat-section-title" data-cat-label="accesorios">
+                    <span>🎧</span> Accesorios
+                </div>
+
+                <div class="product-card reveal" data-cat="accesorios" data-name="auriculares samsung galaxy buds2 pro">
+                    <span class="product-badge badge-hot">🔥 Más vendido</span>
+                    <div class="product-image-wrapper">
+                        <div class="product-emoji-placeholder">🎧</div>
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Accesorios</span>
+                        <h3 class="product-name">Samsung Galaxy Buds2 Pro</h3>
+                        <p class="product-desc">Cancelación activa de ruido, audio 360°, resistencia al agua IPX7, autonomía 29hs total.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$129.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="accesorios" data-name="smartwatch xiaomi band 8">
+                    <div class="product-image-wrapper">
+                        <div class="product-emoji-placeholder">⌚</div>
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Accesorios</span>
+                        <h3 class="product-name">Xiaomi Smart Band 8</h3>
+                        <p class="product-desc">AMOLED 1.62", 16 días de batería, 150 modos deportivos, SpO2, monitor de sueño.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$49.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="accesorios" data-name="mouse logitech mx master 3s">
+                    <span class="product-badge badge-new">✨ Nuevo</span>
+                    <div class="product-image-wrapper">
+                        <div class="product-emoji-placeholder">🖱️</div>
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Accesorios</span>
+                        <h3 class="product-name">Mouse Logitech MX Master 3S</h3>
+                        <p class="product-desc">8.000 DPI, scroll Magspeed silencioso, multi-dispositivo, Bluetooth + USB-C. El mejor del mercado.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price">$89.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card reveal" data-cat="accesorios" data-name="cargador anker 65w usb-c">
+                    <span class="product-badge badge-sale">💰 Oferta</span>
+                    <div class="product-image-wrapper">
+                        <div class="product-emoji-placeholder">🔌</div>
+                        <div class="product-image-overlay"></div>
+                    </div>
+                    <div class="product-body">
+                        <span class="product-cat-tag">Accesorios</span>
+                        <h3 class="product-name">Cargador Anker 65W USB-C GaN</h3>
+                        <p class="product-desc">Tecnología GaN, 3 puertos (2× USB-C + 1× USB-A), compatible con laptops, tablets y celulares.</p>
+                        <div class="product-footer">
+                            <div class="product-price-block">
+                                <span class="product-price-old">$39.999</span>
+                                <span class="product-price">$29.999</span>
+                                <span class="product-price-note">+ envío gratis</span>
+                            </div>
+                            <a href="index.html#contacto" class="product-cta" title="Consultar">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No results state -->
+                <div class="no-results" id="noResults">
+                    <div class="no-results-emoji">🔍</div>
+                    <h3>Sin resultados</h3>
+                    <p>Probá con otro término o filtro de categoría.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo">
+                    <img src="images/logo.png" alt="PosadasTecnologica Logo" class="logo-img logo-img--small">
+                    <span class="logo-text">Posadas<span class="logo-accent">Tecnologica</span></span>
+                </a>
+                <p class="footer-tagline">Insumos electrónicos premium para empresas y particulares en toda Argentina.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👍</a>
+                    <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Categorías</h4>
+                    <ul>
+                        <li><a href="#" data-cat="todos">Ver todos</a></li>
+                        <li><a href="#" data-cat="smartphones">Smartphones</a></li>
+                        <li><a href="#" data-cat="impresoras">Impresoras</a></li>
+                        <li><a href="#" data-cat="tablets">Tablets</a></li>
+                        <li><a href="#" data-cat="laptops">Laptops & PCs</a></li>
+                        <li><a href="#" data-cat="accesorios">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Empresa</h4>
+                    <ul>
+                        <li><a href="index.html#showcase">Quiénes somos</a></li>
+                        <li><a href="index.html#testimonios">Testimonios</a></li>
+                        <li><a href="index.html#envios">Política de envíos</a></li>
+                        <li><a href="index.html#envios">Garantía y devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Contacto</h4>
+                    <ul>
+                        <li><a href="index.html#contacto">Formulario</a></li>
+                        <li><a href="https://wa.me/5493764000000">WhatsApp</a></li>
+                        <li><a href="mailto:ventas@posadastecnologica.com">ventas@posadastecnologica.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="footer-copy">© 2026 PosadasTecnologica. Todos los derechos reservados. · Posadas, Misiones, Argentina</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+    /* ── CATALOG PAGE LOGIC ── */
+    (function initCatalog() {
+
+        const cards   = Array.from(document.querySelectorAll('.product-card'));
+        const catBtns = Array.from(document.querySelectorAll('.filter-btn'));
+        const search  = document.getElementById('searchInput');
+        const count   = document.getElementById('countNum');
+        const noRes   = document.getElementById('noResults');
+        const catTitles = Array.from(document.querySelectorAll('.cat-section-title'));
+
+        let activeCat  = 'todos';
+        let searchTerm = '';
+
+        /* Read URL param ?cat= */
+        const urlCat = new URLSearchParams(window.location.search).get('cat');
+        if (urlCat) {
+            activeCat = urlCat;
+            catBtns.forEach(b => {
+                b.classList.toggle('active', b.dataset.cat === activeCat);
+            });
+        }
+
+        function filterCards() {
+            let visible = 0;
+            cards.forEach(card => {
+                const cat  = card.dataset.cat;
+                const name = card.dataset.name || '';
+                const matchCat  = activeCat === 'todos' || cat === activeCat;
+                const matchSearch = name.includes(searchTerm.toLowerCase());
+                const show = matchCat && matchSearch;
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+
+            /* Show/hide category headings */
+            catTitles.forEach(title => {
+                const label = title.dataset.catLabel;
+                if (activeCat !== 'todos' && label !== activeCat) {
+                    title.style.display = 'none';
+                } else {
+                    // Check if any visible card in this cat
+                    const anyVisible = cards.some(c => c.dataset.cat === label && c.style.display !== 'none');
+                    title.style.display = anyVisible ? '' : 'none';
+                }
+            });
+
+            count.textContent = visible;
+            noRes.classList.toggle('show', visible === 0);
+        }
+
+        catBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCat = btn.dataset.cat;
+                filterCards();
+                // Update URL without reload
+                const url = new URL(window.location);
+                if (activeCat === 'todos') url.searchParams.delete('cat');
+                else url.searchParams.set('cat', activeCat);
+                window.history.replaceState({}, '', url);
+            });
+        });
+
+        search.addEventListener('input', () => {
+            searchTerm = search.value.trim();
+            filterCards();
+        });
+
+        /* Footer cat links */
+        document.querySelectorAll('[data-cat]').forEach(el => {
+            if (el.tagName === 'A') {
+                el.addEventListener('click', e => {
+                    e.preventDefault();
+                    const cat = el.dataset.cat;
+                    catBtns.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+                    activeCat = cat;
+                    filterCards();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+
+        filterCards(); // Initial run
+    })();
+    </script>
+</body>
+</html>
